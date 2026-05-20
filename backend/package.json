@@ -1,0 +1,19 @@
+{
+  "name": "music-store-backend",
+  "version": "1.0.0",
+  "description": "REST API музыкального магазина (винил, CD, кассеты, книги музыкантов)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "nanoid": "^3.3.7"
+  },
+  "devDependencies": {
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.0"
+  }
+}

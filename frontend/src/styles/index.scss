@@ -1,0 +1,442 @@
+// ============================================================
+// Главный файл стилей (Практическая работа №1)
+// Демонстрирует переменные, миксины, вложенность, @use/@import
+// ============================================================
+@use 'sass:color';
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// ---- Базовые сбросы ----
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu,
+    'Helvetica Neue', sans-serif;
+  font-size: v.$font-size;
+  background: v.$bg;
+  color: v.$text;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+// ---- Каркас страницы (вложенные селекторы) ----
+.page {
+  min-height: 100%;
+  @include m.flex(column);
+  background:
+    radial-gradient(1200px 600px at 80% -100px, rgba(99, 102, 241, 0.18), transparent),
+    radial-gradient(900px 500px at -100px 200px, rgba(168, 85, 247, 0.12), transparent),
+    v.$bg;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(11, 15, 25, 0.7);
+  backdrop-filter: blur(8px);
+
+  &__inner {
+    @include m.container();
+    @include m.flex(row, space-between, center, 12px);
+    padding: 14px 20px;
+  }
+
+  &__meta {
+    @include m.flex(row, flex-end, center, 14px);
+  }
+
+  &__count {
+    color: v.$text-muted;
+    font-size: 13px;
+  }
+
+  &__docs {
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid v.$primary-border;
+    background: v.$primary-bg;
+    font-size: 13px;
+    transition: background 0.15s ease;
+
+    &:hover { background: rgba(99, 102, 241, 0.32); }
+  }
+}
+
+.brand {
+  @include m.flex(row, flex-start, center, 8px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  &__logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, v.$primary 0%, v.$cat-vinyl 100%);
+    @include m.flex(row, center, center);
+    font-size: 16px;
+  }
+
+  &__name { font-size: 18px; }
+}
+
+.main { flex: 1; }
+
+.container {
+  @include m.container();
+  padding: 20px;
+}
+
+// ---- Hero ----
+.hero {
+  padding: 32px 0 24px;
+  &__title {
+    margin: 0 0 8px;
+    font-size: 32px;
+    line-height: 1.1;
+    background: linear-gradient(90deg, #ffffff 0%, color.adjust(v.$primary, $lightness: 15%) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  &__subtitle {
+    margin: 0;
+    color: v.$text-muted;
+    font-size: 15px;
+  }
+}
+
+// ---- Тулбар + фильтры ----
+.toolbar {
+  @include m.flex(row, space-between, center, 16px);
+  flex-wrap: wrap;
+  margin: 18px 0 18px;
+
+  &__left {
+    @include m.flex(row, flex-start, center, 12px);
+    flex-wrap: wrap;
+  }
+
+  &__search {
+    min-width: 280px;
+  }
+}
+
+.filter {
+  @include m.flex(row, flex-start, center, 6px);
+  flex-wrap: wrap;
+
+  &__chip {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid v.$border;
+    background: transparent;
+    color: v.$text;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+
+    &:hover { background: rgba(255, 255, 255, 0.05); }
+
+    &--active {
+      background: v.$primary-bg;
+      border-color: v.$primary-border;
+    }
+  }
+}
+
+// ---- Карточки товаров ----
+.grid { @include m.grid(280px, 18px); margin-top: 8px; }
+
+.empty {
+  padding: 36px 18px;
+  text-align: center;
+  border-radius: v.$radius-lg;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  color: v.$text-muted;
+}
+
+.alert {
+  padding: 12px 14px;
+  border-radius: v.$radius;
+  margin-bottom: 16px;
+  &--error {
+    background: v.$danger-bg;
+    border: 1px solid v.$danger-border;
+    color: color.adjust(v.$danger, $lightness: 15%);
+  }
+}
+
+.card {
+  @include m.card(v.$radius-lg);
+  @include m.flex(column);
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  &__cover {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08), transparent 60%),
+      #0a0e1a;
+    @include m.flex(row, center, center);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__cover-placeholder {
+    font-size: 64px;
+    color: v.$text-muted;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+
+    &--vinyl { @include m.badge(v.$cat-vinyl); }
+    &--cd { @include m.badge(v.$cat-cd); }
+    &--cassette { @include m.badge(v.$cat-cassette); }
+    &--book { @include m.badge(v.$cat-book); }
+  }
+
+  &__body {
+    padding: 14px;
+    @include m.flex(column, flex-start, stretch, 8px);
+    flex: 1;
+  }
+
+  &__title {
+    font-weight: 600;
+    font-size: 15px;
+    @include m.clamp-lines(2);
+  }
+
+  &__artist {
+    color: v.$text-muted;
+    font-size: 13px;
+  }
+
+  &__desc {
+    margin: 4px 0 0;
+    color: v.$text-muted;
+    font-size: 13px;
+    @include m.clamp-lines(2);
+  }
+
+  &__meta {
+    margin-top: auto;
+    padding-top: 6px;
+    @include m.flex(row, flex-start, center, 10px);
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: v.$text-muted;
+  }
+
+  &__year { opacity: 0.85; }
+  &__rating { color: v.$warning; font-weight: 600; }
+
+  &__stock {
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    &--low { color: v.$warning; border-color: rgba(245, 158, 11, 0.45); }
+    &--out { color: v.$danger; border-color: v.$danger-border; }
+  }
+
+  &__footer {
+    margin-top: 10px;
+    @include m.flex(row, space-between, center, 8px);
+    flex-wrap: wrap;
+  }
+
+  &__price {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  &__actions {
+    @include m.flex(row, flex-end, center, 6px);
+  }
+}
+
+// ---- Универсальные кнопки/инпуты ----
+.btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+
+  &:hover { background: rgba(255, 255, 255, 0.06); }
+  &:active { transform: translateY(1px); }
+
+  &--primary {
+    background: v.$primary-bg;
+    border-color: v.$primary-border;
+    &:hover { background: rgba(99, 102, 241, 0.28); }
+  }
+
+  &--danger {
+    background: v.$danger-bg;
+    border-color: v.$danger-border;
+    &:hover { background: rgba(239, 68, 68, 0.22); }
+  }
+
+  &--ghost {
+    background: transparent;
+    border-color: v.$border;
+  }
+}
+
+.input {
+  padding: 10px 12px;
+  border-radius: v.$radius;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  &:focus {
+    border-color: v.$primary-border;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  &--area {
+    resize: vertical;
+    min-height: 64px;
+    font-family: inherit;
+  }
+}
+
+// ---- Модальное окно ----
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  @include m.flex(row, center, center);
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: v.$radius-lg;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: v.$bg-elev;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+
+  &__header {
+    padding: 14px 16px;
+    border-bottom: 1px solid v.$border;
+    @include m.flex(row, space-between, center);
+  }
+
+  &__title {
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  &__footer {
+    @include m.flex(row, flex-end, center, 8px);
+    margin-top: 6px;
+  }
+}
+
+.iconBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover { background: rgba(255, 255, 255, 0.06); }
+}
+
+.form {
+  padding: 14px 16px 16px;
+  @include m.flex(column, flex-start, stretch, 10px);
+
+  &__row {
+    @include m.flex(row, flex-start, stretch, 10px);
+    > .label { flex: 1; }
+  }
+
+  &__errors {
+    margin: 0;
+    padding: 10px 14px;
+    list-style: disc inside;
+    border-radius: v.$radius;
+    background: v.$danger-bg;
+    border: 1px solid v.$danger-border;
+    color: color.adjust(v.$danger, $lightness: 15%);
+    font-size: 13px;
+  }
+}
+
+.label {
+  @include m.flex(column, flex-start, stretch, 6px);
+  font-size: 13px;
+  color: v.$text-muted;
+}
+
+// ---- Подвал ----
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+
+  &__inner {
+    @include m.container();
+    padding: 16px 20px;
+    color: v.$text-muted;
+    font-size: 13px;
+    text-align: center;
+  }
+}
+
+// ---- Адаптив ----
+@media (max-width: 600px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .toolbar__search { min-width: 0; }
+  .hero__title { font-size: 26px; }
+  .form__row { flex-direction: column; }
+}

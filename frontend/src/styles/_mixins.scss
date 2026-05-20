@@ -1,0 +1,51 @@
+@use 'sass:color';
+@use 'variables' as v;
+
+// ============================================================
+// Миксины (Практическая работа №1)
+// ============================================================
+
+// Базовая «карточка» / панель
+@mixin card($radius: v.$radius) {
+  border-radius: $radius;
+  border: 1px solid v.$border;
+  background: v.$panel;
+}
+
+// Центральный контейнер с ограничением ширины
+@mixin container($w: v.$max-width) {
+  max-width: $w;
+  width: 100%;
+  margin: 0 auto;
+}
+
+// Flexbox-помощник
+@mixin flex($dir: row, $justify: flex-start, $align: center, $gap: 0) {
+  display: flex;
+  flex-direction: $dir;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+
+// Сетка карточек
+@mixin grid($min: 260px, $gap: 16px) {
+  display: grid;
+  gap: $gap;
+  grid-template-columns: repeat(auto-fill, minmax($min, 1fr));
+}
+
+// Обрезка текста по количеству строк
+@mixin clamp-lines($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Цветная «таблетка» для категории
+@mixin badge($c) {
+  background: rgba($c, 0.18);
+  border: 1px solid rgba($c, 0.55);
+  color: color.adjust($c, $lightness: 10%);
+}

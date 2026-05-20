@@ -1,0 +1,7 @@
+node_modules
+build
+.env
+*.log
+# Скомпилированные из SCSS файлы
+src/styles/index.css
+src/styles/index.css.map
